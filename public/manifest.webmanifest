@@ -1,0 +1,18 @@
+{
+  "name": "Archit Negi — Software Engineer",
+  "short_name": "Archit Negi",
+  "description": "Thoughtful systems. Useful outcomes.",
+  "start_url": "/portfolio/",
+  "scope": "/portfolio/",
+  "display": "standalone",
+  "background_color": "#111612",
+  "theme_color": "#111612",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
