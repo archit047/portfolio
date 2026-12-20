@@ -1270,3 +1270,99 @@ a:hover .arrow-up {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep mobile type legible and give each line room to breathe. */
+@media (max-width: 760px) {
+  .wordmark-copy strong { font-size: 12px; letter-spacing: 0.08em; }
+  .wordmark-copy small { font-size: 9px; letter-spacing: 0.1em; }
+  .main-nav { height: 44px; }
+  .main-nav a,
+  .header-contact { min-height: 44px; font-size: 12px; letter-spacing: 0; }
+
+  .eyebrow { gap: 7px 9px; font-size: 10px; letter-spacing: 0.09em; line-height: 1.65; }
+  .hero { padding-top: 80px; padding-bottom: 68px; }
+  .hero h1 { margin: 24px 0 20px; font-size: clamp(52px, 12.8vw, 82px); letter-spacing: -0.045em; line-height: 1.02; }
+  .hero h1 em { letter-spacing: -0.035em; }
+  .hero-intro { margin: 0; font-size: 16px; line-height: 1.7; }
+  .hero-actions { gap: 12px; margin-top: 25px; }
+  .button { min-height: 48px; font-size: 13px; letter-spacing: 0; }
+  .hero-meta { gap: 11px; margin-top: 34px; }
+  .hero-meta div { gap: 7px; padding-right: 10px; }
+  .hero-meta strong { font-size: 19px; letter-spacing: -0.025em; }
+  .hero-meta span { font-size: 11px; line-height: 1.5; }
+
+  .hero-visual { min-height: min(94vw, 460px); margin-top: 34px; }
+  .visual-label { right: 14px; left: 14px; font-size: 9px; letter-spacing: 0.06em; }
+  .visual-label-top { top: 15px; }
+  .visual-label-bottom { bottom: 14px; flex-direction: column; gap: 8px; font-size: 10px; letter-spacing: 0.05em; }
+  .scene-touch-hint { display: block; color: var(--lime); font-size: 10px; letter-spacing: 0.08em; }
+  .orbital-scene { touch-action: pan-y; }
+
+  .scroll-note { font-size: 10px; letter-spacing: 0.08em; }
+  .work-section,
+  .experience-section,
+  .toolkit-section { padding-block: 72px 62px; }
+  .section-heading { gap: 18px; margin-bottom: 30px; }
+  .section-heading h2 { margin-top: 16px; font-size: clamp(40px, 9vw, 58px); letter-spacing: -0.04em; line-height: 1.08; }
+  .section-heading h2 span { letter-spacing: -0.035em; }
+  .section-aside { margin: 0; font-size: 15px; line-height: 1.7; }
+
+  .work-grid { grid-template-columns: 1fr; }
+  .work-card-art { height: 220px; }
+  .work-client { font-size: 10px; letter-spacing: 0.05em; }
+  .work-card-content h3 { font-size: 21px; letter-spacing: -0.025em; line-height: 1.3; }
+  .work-card-content > p { font-size: 14px; line-height: 1.65; }
+  .impact-grid { gap: 10px; }
+  .impact-item strong { font-size: clamp(17px, 5vw, 21px); letter-spacing: -0.025em; }
+  .impact-item span { font-size: 11px; line-height: 1.5; }
+  .tag-list { gap: 7px; }
+  .tag-list span { padding: 7px 9px; font-size: 11px; line-height: 1.2; }
+  .work-footnote { gap: 12px; }
+  .work-footnote p { font-size: 13px; line-height: 1.6; }
+  .work-footnote a { min-height: 44px; font-size: 12px; }
+
+  .experience-heading { gap: 22px; }
+  .education-label { font-size: 10px; letter-spacing: 0.08em; }
+  .education-card strong { font-size: 14px; }
+  .education-card div > span { font-size: 12px; line-height: 1.5; }
+  .timeline-period { font-size: 11px; letter-spacing: 0.04em; }
+  .timeline-title-row { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .timeline-title-row h3 { font-size: 20px; letter-spacing: -0.025em; }
+  .timeline-title-row span { font-size: 12px; }
+  .timeline-role { font-size: 14px; line-height: 1.5; }
+  .timeline-client { font-size: 11px; letter-spacing: 0.035em; line-height: 1.5; }
+  .timeline-detail { font-size: 14px; line-height: 1.65; }
+
+  .skill-group { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+  .skill-index { font-size: 15px; }
+  .skill-group h3 { font-size: 16px; }
+  .skill-chips { gap: 8px; }
+  .skill-chips span { padding: 8px 10px; font-size: 12px; line-height: 1.25; }
+  .certifications summary { min-height: 60px; font-size: 14px; }
+  .cert-count { font-size: 11px; }
+  .cert-count b { font-size: 16px; }
+  .certifications li { font-size: 13px; line-height: 1.6; }
+
+  .contact-copy h2 { font-size: clamp(48px, 11vw, 68px); letter-spacing: -0.04em; line-height: 1.05; }
+  .contact-copy h2 span { letter-spacing: -0.035em; }
+  .contact-intro { font-size: 15px; line-height: 1.7; }
+  .contact-email { font-size: 17px; letter-spacing: -0.015em; }
+  .social-links { gap: 14px 20px; }
+  .social-links a { min-height: 44px; font-size: 13px; }
+  .footer-mark { font-size: 12px; }
+  .footer-mark span,
+  .site-footer > a:last-child { font-size: 10px; letter-spacing: 0.03em; }
+}
+
+@media (max-width: 420px) {
+  .section-wrap,
+  .site-header { width: calc(100% - 32px); }
+  .hero h1 { font-size: clamp(48px, 13.5vw, 60px); }
+  .hero-meta { gap: 8px; }
+  .hero-meta div { gap: 6px; padding-right: 9px; }
+  .hero-meta strong { font-size: 18px; }
+  .work-card-content { padding-inline: 16px; }
+  .impact-grid { gap: 8px; }
+  .impact-item strong { font-size: 16px; }
+  .contact-email { font-size: 16px; }
+}

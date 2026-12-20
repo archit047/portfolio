@@ -12,7 +12,12 @@ function OrbitalScene() {
     let frame = 0
     let observer
     const pointer = { x: 0, y: 0 }
+    const rotationTarget = { x: 0, y: 0 }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let isDragging = false
+    let hasDragged = false
+    let activePointerId = null
+    let previousPoint = { x: 0, y: 0 }
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100)
     camera.position.set(0, 0, 8.5)
@@ -109,21 +114,61 @@ function OrbitalScene() {
     observer.observe(host)
     resize()
 
+    const onPointerDown = (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return
+      isDragging = true
+      hasDragged = true
+      activePointerId = event.pointerId
+      previousPoint = { x: event.clientX, y: event.clientY }
+      rotationTarget.x = objectGroup.rotation.x
+      rotationTarget.y = objectGroup.rotation.y
+      host.classList.add('is-dragging')
+      host.setPointerCapture?.(event.pointerId)
+    }
+
     const onPointerMove = (event) => {
       const bounds = host.getBoundingClientRect()
       pointer.x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.7
       pointer.y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 0.7
+
+      if (!isDragging || event.pointerId !== activePointerId) return
+
+      const deltaX = event.clientX - previousPoint.x
+      const deltaY = event.clientY - previousPoint.y
+      rotationTarget.y += deltaX * 0.009
+      rotationTarget.x += (event.pointerType === 'touch' ? deltaX * 0.0015 : deltaY * 0.009)
+      rotationTarget.x = THREE.MathUtils.clamp(rotationTarget.x, -1.25, 1.25)
+      previousPoint = { x: event.clientX, y: event.clientY }
     }
-    const onPointerLeave = () => { pointer.x = 0; pointer.y = 0 }
+
+    const endDrag = (event) => {
+      if (activePointerId !== event.pointerId) return
+      isDragging = false
+      activePointerId = null
+      host.classList.remove('is-dragging')
+      if (host.hasPointerCapture?.(event.pointerId)) host.releasePointerCapture(event.pointerId)
+    }
+
+    const onPointerLeave = () => {
+      if (!isDragging && !hasDragged) { pointer.x = 0; pointer.y = 0 }
+    }
+
+    host.addEventListener('pointerdown', onPointerDown)
     host.addEventListener('pointermove', onPointerMove, { passive: true })
+    host.addEventListener('pointerup', endDrag)
+    host.addEventListener('pointercancel', endDrag)
     host.addEventListener('pointerleave', onPointerLeave, { passive: true })
 
     const clock = new THREE.Clock()
     const draw = () => {
       const elapsed = clock.getElapsedTime()
+      if (!hasDragged) {
+        rotationTarget.y = pointer.x * 0.55 + (reducedMotion ? 0 : Math.sin(elapsed * 0.22) * 0.12)
+        rotationTarget.x = pointer.y * 0.4 + (reducedMotion ? 0 : Math.sin(elapsed * 0.17) * 0.07)
+      }
+      objectGroup.rotation.y += (rotationTarget.y - objectGroup.rotation.y) * (isDragging ? 0.2 : 0.08)
+      objectGroup.rotation.x += (rotationTarget.x - objectGroup.rotation.x) * (isDragging ? 0.2 : 0.08)
       if (!reducedMotion) {
-        objectGroup.rotation.y += (pointer.x * 0.55 + Math.sin(elapsed * 0.22) * 0.12 - objectGroup.rotation.y) * 0.018
-        objectGroup.rotation.x += (pointer.y * 0.4 + Math.sin(elapsed * 0.17) * 0.07 - objectGroup.rotation.x) * 0.018
         orbitOne.rotation.z += 0.0018
         orbitTwo.rotation.y -= 0.0012
         dust.rotation.y = elapsed * 0.012
@@ -136,7 +181,10 @@ function OrbitalScene() {
     return () => {
       window.cancelAnimationFrame(frame)
       observer?.disconnect()
+      host.removeEventListener('pointerdown', onPointerDown)
       host.removeEventListener('pointermove', onPointerMove)
+      host.removeEventListener('pointerup', endDrag)
+      host.removeEventListener('pointercancel', endDrag)
       host.removeEventListener('pointerleave', onPointerLeave)
       scene.traverse((object) => {
         if (object.geometry) object.geometry.dispose()

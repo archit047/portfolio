@@ -244,11 +244,11 @@ function App() {
               <div><strong>01</strong><span>constant: make<br />the work matter</span></div>
             </div>
           </div>
-          <div className="hero-visual" aria-label="An animated three-dimensional orbital form built from connected nodes" role="img">
+          <div className="hero-visual" aria-label="Interactive 3D orbital form. Drag with a mouse or swipe sideways on a touch screen to rotate it." role="group">
             <div className="visual-grid" />
             <div className="orbit-scene"><OrbitalScene /></div>
             <div className="visual-label visual-label-top"><span>01 / ENGINEERING</span><span>BUILD WITH INTENT</span></div>
-            <div className="visual-label visual-label-bottom"><span className="label-pulse" /> JAVA <b>×</b> SYSTEMS <b>×</b> PEOPLE</div>
+            <div className="visual-label visual-label-bottom"><span className="label-pulse" /> JAVA <b>×</b> SYSTEMS <b>×</b> PEOPLE <span className="scene-touch-hint">SWIPE SIDEWAYS TO ROTATE</span></div>
             <div className="visual-index">AN—26</div>
           </div>
           <a className="scroll-note" href="#work"><span className="scroll-stem" /> SCROLL TO EXPLORE <span>↓</span></a>
